@@ -1,3 +1,18 @@
+## [1.0.5] - 2026-12-02
+
+### Changed
+- Updated README with full 9/9 platform install matrix and published updated software docs.
+
+## [1.0.4] - 2026-12-02
+
+### Added
+- **Cross-Platform 9/9 Packaging (`Makefile`, `.github/workflows/ci.yml`)**:
+  - Added Windows MinGW64 link flags (`-lstele`, `-Wl,--export-all-symbols`) and enabled Arch Linux (`pacman`), Windows (`winget` + Scoop), Android (`android-lib`), and iOS (`ios-lib` + SwiftPM XCFramework) packaging alongside `deb`, `apk`, `rpm`, `brew`, and `openbsd`.
+
+### Changed
+- **Portable `libstele/mk` Build Modernization (`Makefile`, `Doxyfile`, `.github/workflows/ci.yml`)**: Migrated to `include ttypt/include.mk` via Make search paths, dropped legacy `../mk` fallback, adopted `CFLAGS-LIB`/`CFLAGS-BIN` in `objects-set.mk`, updated `Doxyfile` `@INCLUDE` to `../libstele/mk/Doxyfile`, and added explicit `libstele` packaging dependencies in CI (`bbfb228`, `5be76b8`, `b717b88`, `af44380`, `1e2a312`).
+- Refactored stllog logging comments, removed add-prefix paths, and cleaned dependencies.
+
 ## [1.0.3]
 
 - **Two-Header Architecture (`<nd/seat-types.h>`)**:
@@ -14,7 +29,7 @@
   installed packages named in `.github/workflows/ci.yml`. The build now
   resolves `<nd/…>` the way a packager sees it.
 - **macOS: link with `-undefined dynamic_lookup`.** macOS `ld` rejects
-  undefined symbols in a shared library, but `WARN` needs `qsyslog` — an
+  undefined symbols in a shared library, but `WARN` needs `stllog` — an
   engine-provided function pointer resolved at `dlopen` time (Linux allows
   this by default). `-undefined dynamic_lookup` is the Darwin equivalent, set
   as `LDFLAGS-libnd-seat-Darwin` so no other platform is affected.
